@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Who's Directing This? – Position Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to bottom, #f8f7f4 0%, #e8e6e1 100%);
+      min-height: 100vh;
+      color: #2c2c2c;
+      padding: 3rem 1.5rem;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .scene {
+      background: #ffffff;
+      border-radius: 2px;
+      padding: 4rem 3.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      animation: fadeIn 0.7s ease-out;
+      border-top: 3px solid #2c2c2c;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scene-header {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: #1a1a1a;
+      margin-bottom: 2rem;
+      text-align: center;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: #2c2c2c;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.3px;
+    }
+
+    .story-text {
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      color: #4a4a4a;
+      font-weight: 300;
+      letter-spacing: 0.2px;
+    }
+
+    .story-text p {
+      margin-bottom: 1.2rem;
+    }
+
+    .emphasis {
+      color: #1a1a1a;
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    /* PROJECT IMAGE CONTAINER */
+    .project-image {
+      width: 100%;
+      height: 400px;
+      margin: 2.5rem 0;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #f5f5f5;
+    }
+    
+    .project-image img[alt]::after {
+      content: attr(alt);
+      display: block;
+      text-align: center;
+      padding: 2rem;
+      color: #8a8a8a;
+    }
+
+    .project-image.placeholder {
+      background: linear-gradient(135deg, #e8e6e1 0%, #d8d6d1 100%);
+      border: 1px dashed #a8a6a1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: #8a8a8a;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .lesson {
+      background: #f8f7f4;
+      border-left: 3px solid #2c2c2c;
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0;
+      font-style: italic;
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+
+    .lesson strong {
+      font-weight: 500;
+      font-style: normal;
+      display: block;
+      margin-bottom: 0.5rem;
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .choice-btn {
+      background: #2c2c2c;
+      border: none;
+      color: #ffffff;
+      padding: 1.3rem 2rem;
+      border-radius: 2px;
+      font-size: 0.95rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .choice-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: left 0.3s ease;
+    }
+
+    .choice-btn:hover::before {
+      left: 0;
+    }
+
+    .choice-btn:hover {
+      transform: translateX(8px);
+    }
+
+    .choice-btn.secondary {
+      background: #8a8a8a;
+      color: #ffffff;
+    }
+
+    .choice-btn.warning {
+      background: #d64545;
+      color: #ffffff;
+    }
+
+    ul {
+      margin-left: 2rem;
+      margin-bottom: 1.5rem;
+      list-style: none;
+    }
+
+    li {
+      margin: 0.8rem 0;
+      color: #4a4a4a;
+      font-weight: 300;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: #2c2c2c;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .quote {
+      border-left: 2px solid #2c2c2c;
+      padding-left: 2rem;
+      margin: 2rem 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: #1a1a1a;
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .library-card {
+      background: #f8f7f4;
+      border: 1px solid #e8e6e1;
+      border-radius: 2px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .library-card:hover {
+      background: #ffffff;
+      border-color: #2c2c2c;
+      transform: translateX(8px);
+    }
+
+    .library-card strong {
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .library-content {
+      background: #f8f7f4;
+      border-radius: 2px;
+      padding: 2rem;
+      margin: 1rem 0;
+      border-left: 3px solid #2c2c2c;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 2rem 1rem;
+      }
+      
+      .scene {
+        padding: 2.5rem 2rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .project-image {
+        height: 280px;
+      }
+
+      .choice-btn:hover {
+        transform: translateX(4px);
+      }
+    }
+
+    /* Divider */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #2c2c2c;
+      margin: 2.5rem auto;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Prologue -->
+    <section id="prologue" class="scene">
+      <div class="scene-header">🎬</div>
+      <h1>Who's Directing This?</h1>
+      <div class="divider"></div>
+      <div class="story-text">
+        <p>You're in a small digital studio.</p>
+        <p>On one side: a glowing terminal labeled <span class="emphasis">"AI"</span>.</p>
+        <p>On the other: a regular chair, a notebook, and a pen labeled <span class="emphasis">"You"</span>.</p>
+        <p>On the wall hangs a question:</p>
+        <p class="quote">"How should we approach creative collaboration with AI?"</p>
+        <p>Two chairs. Only one can be the director's chair.</p>
+        <p>You hear a quiet prompt:</p>
+        <p><span class="emphasis">Who should sit in the director's chair?</span></p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn warning" onclick="showScene('ai-direct-fail')">Let AI Direct</button>
+        <button class="choice-btn" onclick="showScene('you-direct')">I Direct. AI Helps Build.</button>
+      </div>
+    </section>
+
+    <!-- AI Direct Fail -->
+    <section id="ai-direct-fail" class="scene hidden">
+      <div class="scene-header">❌</div>
+      <h1>When AI Tries to Direct</h1>
+      <div class="divider"></div>
+      <div class="story-text">
+        <p>You slide into the back chair and point at the terminal:</p>
+        <p><em>"You decide what we're making."</em></p>
+        <p>The AI cheerfully produces a generic "inspiring" app idea, stacks of boilerplate UI, and emotionally flat copy. Everything is plausible, nothing feels like <em>you</em>.</p>
+        <p>You realize something: <span class="emphasis">it's very good at filling the page, but terrible at deciding what matters.</span></p>
+        <p>The screen flickers, and the scene resets.</p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn secondary" onclick="showScene('prologue')">Try Again</button>
+      </div>
+    </section>
+
+    <!-- You Direct -->
+    <section id="you-direct" class="scene hidden">
+      <div class="scene-header">🎯</div>
+      <h1>You Take the Director's Chair</h1>
+      <div class="divider"></div>
+      <div class="story-text">
+        <p>You sit in the director's chair.</p>
+        <p>The AI's seat shifts slightly lower.</p>
+        <p><em>"Okay,"</em> you say. <em>"You're fast. I'm picky. Let's work."</em></p>
+        <p>Three portals appear on the wall, each labeled with a project:</p>
+        <ul>
+          <li><span class="emphasis">"Make My Life Easier"</span></li>
+          <li><span class="emphasis">"Remix the World"</span></li>
+          <li><span class="emphasis">"Invite Play"</span></li>
+        </ul>
+        <p>You step toward the first portal.</p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn" onclick="showScene('chapter1')">Enter "Make My Life Easier"</button>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section id="chapter1" class="scene hidden">
+      <div class="scene-header">💪</div>
+      <h1>Chapter 1 – The Dashboard That Wanted to Care</h1>
+      <div class="divider"></div>
+      
+      <!-- PROJECT IMAGE -->
+      <div class="project-image">
+        <img src="img/fitness-dashboard.png" alt="AI Fitness Assistant Dashboard">
+      </div>
+      
+      <div class="story-text">
+        <p>You step through the portal and land in a glowing dashboard.</p>
+        <p>Cards slide in. Tags flicker: <em>Indoor / Outdoor / Pain Level / Weather / Calendar</em>.</p>
+        <p>This is your <span class="emphasis">AI Fitness Assistant</span>—a system that wants to care about your day.</p>
+        <p>You remember the design brief you quietly gave yourself:</p>
+        <p class="quote">"No more generic fitness apps. I want something that knows I have meetings, pain, and unpredictable weather."</p>
+        <p><span class="emphasis">How do you define what "caring" means?</span></p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn warning" onclick="showScene('c1-ai-decide')">Ask AI to Decide What "Caring" Means</button>
+        <button class="choice-btn" onclick="showScene('c1-you-decide')">Define What "Caring" Means Yourself</button>
+      </div>
+    </section>
+
+    <!-- Chapter 1 - AI Decides -->
+    <section id="c1-ai-decide" class="scene hidden">
+      <div class="scene-header">📊</div>
+      <h2>AI Decides</h2>
+      <div class="story-text">
+        <p>You type: <em>"Design a caring fitness dashboard."</em></p>
+        <p>The AI responds with a perfectly plausible wireframe: steps, goals, streaks, motivational quotes.</p>
+        <p>It looks like every other health app.</p>
+        <p>You're not in it. Your schedule, pain, and weather patterns are missing.</p>
+        <p><span class="emphasis">"It doesn't know what my life feels like,"</span> you realize.</p>
+        <p>The cards dissolve. The dashboard fades.</p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn secondary" onclick="showScene('chapter1')">Rewind</button>
+      </div>
+    </section>
+
+    <!-- Chapter 1 - You Decide -->
+    <section id="c1-you-decide" class="scene hidden">
+      <div class="scene-header">✨</div>
+      <h2>You Define It, AI Builds</h2>
+      <div class="story-text">
+        <p>You flip open your notebook and write:</p>
+        <div class="quote">
+          Care = Don't shame me for missing a workout.<br>
+          Care = Notice pain and adjust plans.<br>
+          Care = Know my calendar and the weather.
+        </div>
+        <p>Then you turn to the AI and say:</p>
+        <p><em>"Here's the logic. You help me implement."</em></p>
+        <p>The AI gladly scaffolds React components, Tailwind layouts, and variations of coaching copy.</p>
+        <p>It's fast.</p>
+        <p>You're still the one who knows what "care" should feel like—but now you have a partner who can build the interface for it.</p>
+        <div class="lesson">
+          <strong>Lesson Unlocked</strong>
+          AI is powerful at implementation when intent is human. It struggles when asked to invent meaning.
+        </div>
+      </div>
+      <div class="choices">
+        <button class="choice-btn" onclick="showScene('chapter2')">Step through the next portal → Remix the World</button>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section id="chapter2" class="scene hidden">
+      <div class="scene-header">🎃</div>
+      <h1>Chapter 2 – The Haunted Remix</h1>
+      <div class="divider"></div>
+      
+      <!-- PROJECT IMAGE -->
+      <div class="project-image">
+        <img src="img/candycraft-haunted.png" alt="CandyCraft Haunted Build">
+      </div>
+      
+      <div class="story-text">
+        <p>The second portal opens into a voxel world—soft cubes, floating islands, neutral skies.</p>
+        <p>This is someone else's game: a 3D builder environment.</p>
+        <p>Players can mine, stack, and craft. It's competent, but not yours.</p>
+        <p>You whisper:</p>
+        <p class="quote">"What if this became a Halloween hunt?"</p>
+        <p>Suddenly:</p>
+        <ul>
+          <li>Pumpkins appear in the distance.</li>
+          <li>Portal gates glow faint purple.</li>
+          <li>Ghosts giggle just off-screen.</li>
+        </ul>
+        <p><span class="emphasis">Who designs the game concept?</span></p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn warning" onclick="showScene('c2-ai-design')">Ask AI to Design the Whole Game Concept</button>
+        <button class="choice-btn" onclick="showScene('c2-you-design')">You Decide the Concept, AI Helps with Assets</button>
+      </div>
+    </section>
+
+    <!-- Chapter 2 - AI Designs -->
+    <section id="c2-ai-design" class="scene hidden">
+      <div class="scene-header">📝</div>
+      <h2>AI Designs the Game</h2>
+      <div class="story-text">
+        <p>The AI generates a game brief:</p>
+        <p class="quote">"In this game, players collect items and avoid enemies. There are levels and points."</p>
+        <p>It's… fine.</p>
+        <p>But indistinguishable from any random game you could have Googled.</p>
+        <p>There is no Halloween-specific tension, no playful ghost logic, no sense of your taste.</p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn secondary" onclick="showScene('chapter2')">Rewind</button>
+      </div>
+    </section>
+
+    <!-- Chapter 2 - You Design -->
+    <section id="c2-you-design" class="scene hidden">
+      <div class="scene-header">👻</div>
+      <h2>You Decide, AI Helps</h2>
+      <div class="story-text">
+        <p>You declare your rules:</p>
+        <ul>
+          <li>Five glowing pumpkins, hidden across portals.</li>
+          <li>Bring them back to the main world.</li>
+          <li>Ghosts chase you, but in a playful, not horrific way.</li>
+          <li>The mood is "candy + haunted," not "trauma + horror."</li>
+        </ul>
+        <p>Now, you turn to the AI:</p>
+        <p class="quote">
+          "Give me pumpkin textures."<br>
+          "Suggest lighting settings for a cozy-spooky vibe."<br>
+          "Help me script portal behavior."
+        </p>
+        <p>Some assets clash with your world. You reject them.</p>
+        <p>Some lighting suggestions are too dark; you adjust them.</p>
+        <p>You realize the fun part isn't just that the world exists—<span class="emphasis">it's that you can bend it toward your taste.</span></p>
+        <div class="lesson">
+          <strong>Lesson Unlocked</strong>
+          AI doesn't make you a passive consumer. It lets you customize and re-author existing systems—but you still decide the vibe.
+        </div>
+      </div>
+      <div class="choices">
+        <button class="choice-btn" onclick="showScene('chapter3')">Step through the final portal → Invite Play</button>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section id="chapter3" class="scene hidden">
+      <div class="scene-header">🏫</div>
+      <h1>Chapter 3 – The Pixel School and the Bullying Branches</h1>
+      <div class="divider"></div>
+      
+      <!-- PROJECT IMAGE -->
+      <div class="project-image">
+        <img src="img/middle-school-game.png" alt="Middle School Chronicles Game">
+      </div>
+      
+      <div class="story-text">
+        <p>You step into a pixelated middle school corridor.</p>
+        <p>Lockers line the walls.</p>
+        <p>Two students stand near a door—their dialogue bubbles frozen mid-argument.</p>
+        <p><strong>Title card:</strong> <span class="emphasis">Middle School Chronicles</span></p>
+        <p>You've built a 2D game where players explore a school and encounter bullying scenarios as a bystander. There are no points, no high score—only choices that shape emotional outcomes.</p>
+        <p><span class="emphasis">Who guards the story?</span></p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn warning" onclick="showScene('c3-ai-story')">Let AI Handle the Whole Story</button>
+        <button class="choice-btn" onclick="showScene('c3-you-story')">You Guard the Story, AI Assists</button>
+      </div>
+    </section>
+
+    <!-- Chapter 3 - AI Story -->
+    <section id="c3-ai-story" class="scene hidden">
+      <div class="scene-header">🔀</div>
+      <h2>AI Handles the Story</h2>
+      <div class="story-text">
+        <p>You paste a rough outline into the AI and ask it to write the full branching narrative.</p>
+        <p>It tries.</p>
+        <ul>
+          <li>Characters swap roles mid-scene.</li>
+          <li>Emotional stakes flatten.</li>
+          <li>Key details are dropped or overwritten.</li>
+        </ul>
+        <p>The story technically branches, but the heart is gone.</p>
+      </div>
+      <div class="choices">
+        <button class="choice-btn secondary" onclick="showScene('chapter3')">Rewind</button>
+      </div>
+    </section>
+
+    <!-- Chapter 3 - You Guard Story -->
+    <section id="c3-you-story" class="scene hidden">
+      <div class="scene-header">💬</div>
+      <h2>You Guard the Story, AI Assists</h2>
+      <div class="story-text">
+        <p>This time, you protect the structure.</p>
+        <p>You feed the AI one scene at a time:</p>
+        <div class="quote">
+          "Write a tense but not cruel hallway conversation."<br><br>
+          "Give me three bystander responses: silence, deflection, quiet support."<br><br>
+          "Write a consequence where the victim feels slightly safer, not fully healed."
+        </div>
+        <p>AI suggests lines. You rewrite some, keep others, discard many.</p>
+        <p>Slowly, two complete storylines emerge with distinct endings. Players feel the emotional weight of their choices.</p>
+        <div class="lesson">
+          <strong>Lesson Unlocked</strong>
+          AI can draft dialogue, but it can't own the emotional arc. Narrative coherence and ethics have to stay in human hands.
+        </div>
+      </div>
+      <div class="choices">
+        <button class="choice-btn" onclick="showScene('library')">Walk into the Library of Ideas</button>
+      </div>
+    </section>
+
+    <!-- Library -->
+    <section id="library" class="scene hidden">
+      <div class="scene-header">📚</div>
+      <h1>Interlude – Voices From the Library</h1>
+      <div class="divider"></div>
+      <div class="story-text">
+        <p>You enter a quiet library. Three figures sit at different tables:</p>
+        <div class="library-card" onclick="toggleLibrary('weizenbaum')">
+          <strong>🖥️ A terminal labeled ELIZA (Weizenbaum)</strong>
+        </div>
+        <div id="weizenbaum" class="library-content hidden">
+          <p>A monochrome terminal flickers to life.</p>
+          <p>You see logs from the ELIZA program, and Weizenbaum's voice overlays the screen:</p>
+          <p class="quote">"People talked to a simple pattern-matching program as if it understood them. The 'understanding' was an illusion they created."</p>
+          <p>You realize this mirrors some of your own moments with AI: when fluent outputs tempted you to over-interpret what the system "knew."</p>
+        </div>
+        <div class="library-card" onclick="toggleLibrary('dreyfus')">
+          <strong>📖 A desk piled with philosophy books (Dreyfus)</strong>
+        </div>
+        <div id="dreyfus" class="library-content hidden">
+          <p>At a nearby desk, Dreyfus flips open <em>What Computers Can't Do</em>.</p>
+          <p>He sketches four circles: Associationistic, Simple Formal, Complex Formal, and Nonformal.</p>
+          <p class="quote">"Machines are brilliant at formal tasks, but the kind of understanding you're using to design games about bullying or dashboards about pain—that's nonformal, situated, and embodied."</p>
+          <p>Suddenly your projects look different: <span class="emphasis">AI did the formal parts; you carried the nonformal.</span></p>
+        </div>
+        <div class="library-card" onclick="toggleLibrary('epstein')">
+          <strong>🎨 A long table covered with generative artwork (Epstein et al.)</strong>
+        </div>
+        <div id="epstein" class="library-content hidden">
+          <p>On the long table, images swirl: AI paintings, text snippets, experimental music.</p>
+          <p>Epstein and co-authors appear as annotation bubbles:</p>
+          <p class="quote">"Think of AI as a medium, not an artist. What matters is meaningful human control: can you express yourself through this system and still recognize the output as yours?"</p>
+          <p>You think back to your three projects.</p>
+          <p>In each, you can. <span class="emphasis">Because you never ceded the director's chair.</span></p>
+        </div>
+      </div>
+      <div class="choices">
+        <button class="choice-btn" onclick="showScene('epilogue')">Leave the library and return to the studio</button>
+      </div>
+    </section>
+
+    <!-- Epilogue -->
+    <section id="epilogue" class="scene hidden">
+      <div class="scene-header">🎬</div>
+      <h1>Epilogue – Choosing Your Director</h1>
+      <div class="divider"></div>
+      <div class="story-text">
+        <p>You're back in the studio.</p>
+        <p>Two chairs again: AI and You.</p>
+        <p>Except now, you've seen what happens in different configurations.</p>
+        <p>On the wall, the course question glows one more time:</p>
+        <p class="quote">"How should we approach creative collaboration with AI?"</p>
+        <p>You walk to the director's chair, sit down, and say:</p>
+        <div class="quote">
+          "You're fast. I'm contextual.<br>
+          You generate. I decide what matters.<br>
+          You help me build. I choose the why and the what."
+        </div>
+        <div class="lesson">
+          <strong>My Position</strong>
+          AI should be an implementation partner, not a director.<br>
+          Ideation, direction, and meaning remain human.<br>
+          Implementation and variation can be powerfully shared with machines—<br>
+          as long as we keep meaningful human control.
+        </div>
+      </div>
+      <div class="choices">
+        <button class="choice-btn secondary" onclick="showScene('prologue')">Back to Start</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showScene(sceneId) {
+      document.querySelectorAll('.scene').forEach(scene => {
+        scene.classList.add('hidden');
+      });
+      document.getElementById(sceneId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLibrary(id) {
+      const element = document.getElementById(id);
+      element.classList.toggle('hidden');
+    }
+
+    // Initialize - show prologue
+    showScene('prologue');
+  </script>
+</body>
+</html>
